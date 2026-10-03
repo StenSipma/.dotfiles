@@ -207,8 +207,8 @@ myStartupHook = do  -- Start the wallpaper manager using the previous config
 
 runXmobar "EXOSAT" = spawnPipe "xmobar $XDG_CONFIG_HOME/xmobar/EXOSAT.xmobarrc"
 runXmobar "Auriga" = spawnPipe "xmobar $XDG_CONFIG_HOME/xmobar/xmobarrc"
-runXmobar "PLUTO" = spawnPipe "xmobar"
-runXmobar _        = spawnPipe "xmobar $XDG_CONFIG_HOME/xmobar/xmobarrc"
+runXmobar "PLUTO"  = spawnPipe "xmobar"
+runXmobar _        = spawnPipe "xmobar"
 
 -- Main xmobar run sequence
 main = do
