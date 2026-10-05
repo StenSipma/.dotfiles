@@ -1,3 +1,4 @@
+require("sten.pack") -- Load vim.pack
 require("sten")
 
 -- Set the path for the python host program

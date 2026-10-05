@@ -3,12 +3,12 @@
 -- Description:
 --      File for configuring Github Copilot
 
-require("copilot").setup({
+--require("copilot").setup({
     -- suggestion = { enabled = false },
     -- panel = { enabled = false },
 
     -- Disallow specific filetypes
-    filetypes = {
-        tex = false,
-    },
-})
+--    filetypes = {
+--        tex = false,
+--    },
+--})
