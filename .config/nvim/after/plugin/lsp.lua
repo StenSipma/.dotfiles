@@ -237,11 +237,26 @@ vim.lsp.enable({ 'texlab', 'lua_ls', 'pyright', 'nixd' })
 -------------------------------------------------
 -- Formatting – conform.nvim (replaces null‑ls usage)
 -------------------------------------------------
+local function has_ruff_config(ctx)
+    return vim.fs.root(ctx.dirname, { 'ruff.toml', '.ruff.toml' }) ~= nil
+        or vim.fs.find(function(name, path)
+            return name == 'pyproject.toml'
+                and vim.fn.readblob(path .. '/' .. name):find('%[tool%.ruff') ~= nil
+        end, { path = ctx.dirname, upward = true, limit = 1 })[1] ~= nil
+end
+
+
 conform.setup {
     formatters_by_ft = {
-        python = { 'isort', 'black' },
+        python = { 'ruff_organize_imports', 'ruff_format', 'isort', 'black' },
         nix = { 'nixfmt' },
         -- add other filetypes here if desired
+    },
+    formatters = {
+        ruff_organize_imports = { condition = function(_, ctx) return has_ruff_config(ctx) end },
+        ruff_format           = { condition = function(_, ctx) return has_ruff_config(ctx) end },
+        isort                 = { condition = function(_, ctx) return not has_ruff_config(ctx) end },
+        black                 = { condition = function(_, ctx) return not has_ruff_config(ctx) end },
     },
     format_on_save = {
         timeout_ms = 500,
